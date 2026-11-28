@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+mily: 'Cairo', sans-serif;
+}<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>INSIDE</title>
-<style>
+ftyle>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
 * {
@@ -16,8 +17,7 @@
 body {
   background: #09070e;
   color: #fff;
-  font-family: 'Cairo', sans-serif;
-}
+  font-fa
 
 header {
   padding: 22px 8%;
@@ -166,16 +166,16 @@ footer {
   <h1>INSIDE</h1>
   <p>اكتشف ما بداخلك، واصنع عالمك بطريقتك.</p>
 
-  <button onclick="openSignup()">
+  <button onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
     اكتشف عالمك ✦
-  </button>
+</button>
 </div>
 <section id="explore">
   <h2>ابدأ رحلتك من هنا</h2>
 
   <div class="cards">
 
-    <div class="card" onclick="alert('قريباً!')">
+    <div class="card" onclick="openPersonality()">
       <div class="symbol">✧</div>
       <h3>اكتشف نفسك</h3>
       <p>أسئلة واختبارات ممتعة لاكتشاف جوانب جديدة من شخصيتك.</p>
@@ -204,198 +204,8 @@ footer {
 <footer>
   INSIDE © 2026 — Discover what's inside you.
 </footer>
-<style>
-.auth-section {
-  display: none;
-  min-height: 100vh;
-  padding: 55px 20px;
-  background: radial-gradient(circle at top, #321849, #09070e 65%);
-  align-items: center;
-  justify-content: center;
-}
 
-.auth-box {
-  width: 100%;
-  max-width: 430px;
-  padding: 35px 25px;
-  background: #17101f;
-  border: 1px solid #51336c;
-  border-radius: 25px;
-  box-shadow: 0 0 35px #a855f722;
-  text-align: center;
-}
-
-.auth-logo {
-  color: #d5aaff;
-  font-size: 35px;
-  font-weight: 800;
-  letter-spacing: 6px;
-  direction: ltr;
-}
-
-.auth-box p {
-  color: #b9a8c9;
-  margin: 12px 0 25px;
-}
-
-.auth-box input {
-  width: 100%;
-  padding: 15px;
-  margin: 9px 0;
-  border: 1px solid #493356;
-  border-radius: 12px;
-  background: #0d0912;
-  color: white;
-  font-family: inherit;
-  outline: none;
-}
-
-.auth-box input:focus {
-  border-color: #bd83f5;
-}
-
-.auth-btn {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(120deg,#b66aff,#7136a9);
-  color: white;
-  font-family: inherit;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.auth-switch {
-  color: #d0a6ff;
-  margin-top: 20px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.auth-message {
-  color: #d9baff;
-  margin-top: 15px;
-  font-size: 13px;
-}
-</style>
-
-<div class="auth-section" id="authSection">
-  <div class="auth-box">
-    <div class="auth-logo">INSIDE.</div>
-
-    <div id="signupForm">
-      <h2 style="margin-top:25px">Create Account</h2>
-      <p>أنشئي مساحتك الخاصة في INSIDE</p>
-
-      <input id="signupName" type="text" placeholder="Username">
-      <input id="signupEmail" type="email" placeholder="Email">
-      <input id="signupPassword" type="password" placeholder="Password">
-
-      <button class="auth-btn" onclick="registerUser()">
-        Create Account ✦
-      </button>
-
-      <div class="auth-switch" onclick="showLogin()">
-        لديك حساب؟ Log In
-      </div>
-    </div>
-
-    <div id="loginForm" style="display:none">
-      <h2 style="margin-top:25px">Welcome Back</h2>
-      <p>سعداء بعودتك إلى عالمك</p>
-
-      <input id="loginEmail" type="email" placeholder="Email">
-      <input id="loginPassword" type="password" placeholder="Password">
-
-      <button class="auth-btn" onclick="loginUser()">
-        Log In ✦
-      </button>
-
-      <div class="auth-switch" onclick="showSignup()">
-        ليس لديك حساب؟ Create Account
-      </div>
-    </div>
-
-    <div class="auth-message" id="authMessage"></div>
-  </div>
-</div>
-
-<script>
-function showLogin() {
-  document.getElementById('signupForm').style.display = 'none';
-  document.getElementById('loginForm').style.display = 'block';
-  document.getElementById('authMessage').textContent = '';
-}
-
-function showSignup() {
-  document.getElementById('loginForm').style.display = 'none';
-  document.getElementById('signupForm').style.display = 'block';
-  document.getElementById('authMessage').textContent = '';
-}
-
-function registerUser() {
-  document.getElementById('authMessage').textContent =
-    'التسجيل يحتاج ربط قاعدة بيانات آمنة. سنجهزه في الخطوة القادمة.';
-}
-
-function loginUser() {
-  document.getElementById('authMessage').textContent =
-    'أهلاً بك في INSIDE ✦';
-
-  document.getElementById('authSection').style.display = 'none';
-  document.getElementById('explore').style.display = 'block';
-
-  document.getElementById('explore').scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-
-function openSignup() {
-  document.getElementById('authSection').style.display = 'flex';
-  showSignup();
-  document.getElementById('authSection').scrollIntoView({
-    behavior: 'smooth'
-  });
-}
-</script>
-  <section id="explore" dir="rtl" style="
-display:none;
-min-height:100vh;
-padding:40px 20px;
-background:#100b1c;
-color:white;
-font-family:Arial;
-text-align:center;
-">
-  <h1 style="color:#c7a5ff;">أهلاً بك في INSIDE ✦</h1>
-  <p>مساحتك الخاصة لاكتشاف عالمك</p>
-
-  <div style="display:grid;gap:18px;margin-top:35px;">
-
-    <div style="background:#241638;padding:25px;border-radius:18px;">
-      <h2>اكتشف شخصيتك</h2>
-      <p>تعرّف على نفسك واكتشف جوانب جديدة منك.</p>
-    </div>
-
-    <div style="background:#241638;padding:25px;border-radius:18px;">
-      <h2>مساحتك الإبداعية</h2>
-      <p>أطلق أفكارك وشارك إبداعك.</p>
-    </div>
-
-    <div style="background:#241638;padding:25px;border-radius:18px;">
-      <h2>عالم الأفكار</h2>
-      <p>اكتشف أفكاراً وتجارب جديدة.</p>
-    </div>
-
-    <div style="background:#241638;padding:25px;border-radius:18px;">
-      <h2>مجتمع INSIDE</h2>
-      <p>مساحة للتواصل وتبادل الاهتمامات بأمان.</p>
-    </div>
-
-  </div>
-</section>
+   
   <section id="personalityPage" dir="rtl" style="
 display:none;
 min-height:100vh;
