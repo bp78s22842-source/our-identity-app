@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSIDE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09070e;
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+}
+
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #30203c;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #c99aff;
+  direction: ltr;
+}
+
+.menu {
+  color: #c5b4d5;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 85px;
+  background: radial-gradient(ellipse at center, #492268 0%, #1b1027 45%, #09070e 80%);
+}
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 90px);
+  letter-spacing: 10px;
+  color: #e5caff;
+  text-shadow: 0 0 35px #a855f7;
+  direction: ltr;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: #d3c3df;
+  font-size: 17px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 13px 35px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#b66aff,#7136a9);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+section {
+  padding: 55px 8%;
+}
+
+h2 {
+  color: #d9b9ff;
+  margin-bottom: 25px;
+  font-size: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#21142e,#100c17);
+  border: 1px solid #422b56;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #b66aff;
+  box-shadow: 0 0 25px #a855f733;
+}
+
+.symbol {
+  font-size: 32px;
+  margin-bottom: 15px;
+  color: #c99aff;
+}
+
+.card h3 {
+  color: #dfc5ff;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aa9ab7;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.quote {
+  margin: 15px 8% 60px;
+  padding: 35px 20px;
+  text-align: center;
+  border: 1px solid #422b56;
+  border-radius: 20px;
+  background: #160e20;
+  line-height: 2;
+}
+
+.quote h3 {
+  color: #d8b6ff;
+  direction: ltr;
+}
+
+.quote p {
+  color: #b7a5c5;
+  margin-top: 8px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #786887;
+  border-top: 1px solid #30203c;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .hero { padding: 75px 15px; }
+  section { padding: 40px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">INSIDE.</div>
+  <div class="menu">مساحتك الخاصة ✦</div>
+</header>
+
+<div class="hero">
+  <h1>INSIDE</h1>
+  <p>اكتشف ما بداخلك، واصنع عالمك بطريقتك.</p>
+  <button onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
+    اكتشف عالمك ✦
+  </button>
+</div>
+
+<section id="explore">
+  <h2>ابدأ رحلتك من هنا</h2>
+
+  <div class="cards">
+
+    <div class="card" onclick="alert('قريباً!')">
+      <div class="symbol">✧</div>
+      <h3>اكتشف نفسك</h3>
+      <p>أسئلة واختبارات ممتعة لاكتشاف جوانب جديدة من شخصيتك.</p>
+    </div>
+
+    <div class="card" onclick="alert('قريباً!')">
+      <div class="symbol">✎</div>
+      <h3>مساحة الإبداع</h3>
+      <p>أطلق أفكارك واكتب وعبّر عن الأشياء التي تحبها.</p>
+    </div>
+
+    <div class="card" onclick="alert('قريباً!')">
+      <div class="symbol">☾</div>
+      <h3>عالم الأفكار</h3>
+      <p>اكتشف أفكاراً جديدة وشارك خيالك مع INSIDE.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="quote">
+  <h3>There is more to you than meets the eye.</h3>
+  <p>هناك الكثير بداخلك لم تكتشفه بعد.</p>
+</div>
+
+<footer>
+  INSIDE © 2026 — Discover what's inside you.
+</footer>
+
+</body>
+</html>
