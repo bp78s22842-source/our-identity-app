@@ -343,6 +343,16 @@ function registerUser() {
 
 function loginUser() {
   document.getElementById('authMessage').textContent =
+    'أهلاً بك في INSIDE ✦';
+
+  document.getElementById('authSection').style.display = 'none';
+  document.getElementById('explore').style.display = 'block';
+
+  document.getElementById('explore').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+  document.getElementById('authMessage').textContent =
     'تسجيل الدخول يحتاج ربط نظام حسابات آمن. سنجهزه قريباً.';
 }
 
