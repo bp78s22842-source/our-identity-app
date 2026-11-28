@@ -204,6 +204,152 @@ footer {
 <footer>
   INSIDE © 2026 — Discover what's inside you.
 </footer>
+<style>
+.auth-section {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 20px;
+  background: radial-gradient(circle at top, #321849, #09070e 65%);
+  align-items: center;
+  justify-content: center;
+}
 
+.auth-box {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px;
+  background: #17101f;
+  border: 1px solid #51336c;
+  border-radius: 25px;
+  box-shadow: 0 0 35px #a855f722;
+  text-align: center;
+}
+
+.auth-logo {
+  color: #d5aaff;
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  direction: ltr;
+}
+
+.auth-box p {
+  color: #b9a8c9;
+  margin: 12px 0 25px;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #493356;
+  border-radius: 12px;
+  background: #0d0912;
+  color: white;
+  font-family: inherit;
+  outline: none;
+}
+
+.auth-box input:focus {
+  border-color: #bd83f5;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(120deg,#b66aff,#7136a9);
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-switch {
+  color: #d0a6ff;
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.auth-message {
+  color: #d9baff;
+  margin-top: 15px;
+  font-size: 13px;
+}
+</style>
+
+<div class="auth-section" id="authSection">
+  <div class="auth-box">
+    <div class="auth-logo">INSIDE.</div>
+
+    <div id="signupForm">
+      <h2 style="margin-top:25px">Create Account</h2>
+      <p>أنشئي مساحتك الخاصة في INSIDE</p>
+
+      <input id="signupName" type="text" placeholder="Username">
+      <input id="signupEmail" type="email" placeholder="Email">
+      <input id="signupPassword" type="password" placeholder="Password">
+
+      <button class="auth-btn" onclick="registerUser()">
+        Create Account ✦
+      </button>
+
+      <div class="auth-switch" onclick="showLogin()">
+        لديك حساب؟ Log In
+      </div>
+    </div>
+
+    <div id="loginForm" style="display:none">
+      <h2 style="margin-top:25px">Welcome Back</h2>
+      <p>سعداء بعودتك إلى عالمك</p>
+
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+
+      <button class="auth-btn" onclick="loginUser()">
+        Log In ✦
+      </button>
+
+      <div class="auth-switch" onclick="showSignup()">
+        ليس لديك حساب؟ Create Account
+      </div>
+    </div>
+
+    <div class="auth-message" id="authMessage"></div>
+  </div>
+</div>
+
+<script>
+function showLogin() {
+  document.getElementById('signupForm').style.display = 'none';
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('authMessage').textContent = '';
+}
+
+function showSignup() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('signupForm').style.display = 'block';
+  document.getElementById('authMessage').textContent = '';
+}
+
+function registerUser() {
+  document.getElementById('authMessage').textContent =
+    'التسجيل يحتاج ربط قاعدة بيانات آمنة. سنجهزه في الخطوة القادمة.';
+}
+
+function loginUser() {
+  document.getElementById('authMessage').textContent =
+    'تسجيل الدخول يحتاج ربط نظام حسابات آمن. سنجهزه قريباً.';
+}
+
+function openSignup() {
+  document.getElementById('authSection').style.display = 'flex';
+  showSignup();
+  document.getElementById('authSection').scrollIntoView({behavior:'smooth'});
+}
+</script>
 </body>
 </html>
