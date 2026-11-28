@@ -396,5 +396,93 @@ text-align:center;
 
   </div>
 </section>
+  <section id="personalityPage" dir="rtl" style="
+display:none;
+min-height:100vh;
+padding:35px 20px;
+background:#100b1c;
+color:white;
+font-family:Arial;
+text-align:center;
+">
+
+<h1 style="color:#c7a5ff;">اكتشف شخصيتك ✦</h1>
+<p>رحلة صغيرة لاكتشاف عالمك الداخلي</p>
+
+<div id="quizBox" style="
+background:#241638;
+padding:25px;
+border-radius:20px;
+margin-top:35px;
+">
+
+<h2 id="question">كيف تحبين قضاء وقت فراغك؟</h2>
+
+<div id="answers" style="display:grid;gap:12px;">
+
+<button onclick="answer(0)" style="padding:15px;border-radius:12px;background:#a77be8;color:white;border:0;">
+أحب الرسم والإبداع
+</button>
+
+<button onclick="answer(1)" style="padding:15px;border-radius:12px;background:#a77be8;color:white;border:0;">
+أحب التفكير والقراءة
+</button>
+
+<button onclick="answer(2)" style="padding:15px;border-radius:12px;background:#a77be8;color:white;border:0;">
+أحب التجارب والمغامرات
+</button>
+
+</div>
+</div>
+
+<p id="quizResult" style="color:#d9c4ff;font-size:20px;"></p>
+
+</section>
+
+<script>
+let quizStep = 0;
+let quizScores = [0, 0, 0];
+
+const quizQuestions = [
+{
+q: "كيف تتعاملين مع الأفكار الجديدة؟",
+a: ["أحولها إلى إبداع", "أحللها وأفكر فيها", "أجربها بنفسي"]
+},
+{
+q: "أي مكان يجذبك أكثر؟",
+a: ["مكان مليء بالفن", "مكتبة هادئة", "مكان جديد للاستكشاف"]
+}
+];
+
+function openPersonality() {
+document.getElementById('explore').style.display = 'none';
+document.getElementById('personalityPage').style.display = 'block';
+document.getElementById('personalityPage').scrollIntoView({behavior:'smooth'});
+}
+
+function answer(choice) {
+quizScores[choice]++;
+quizStep++;
+
+if (quizStep < quizQuestions.length) {
+document.getElementById('question').textContent = quizQuestions[quizStep].q;
+
+document.getElementById('answers').innerHTML =
+quizQuestions[quizStep].a.map((item, index) =>
+`<button onclick="answer(${index})" style="padding:15px;border-radius:12px;background:#a77be8;color:white;border:0;">${item}</button>`
+).join('');
+} else {
+let result = quizScores.indexOf(Math.max(...quizScores));
+let results = [
+"عالمك مليء بالإبداع والخيال ✦",
+"تحبين التأمل والتفكير واكتشاف المعاني ✦",
+"روحك تحب التجربة واكتشاف الأشياء الجديدة ✦"
+];
+
+document.getElementById('quizBox').style.display = 'none';
+document.getElementById('quizResult').textContent = results[result];
+}
+}
+</script>
 </body>
 </html>
