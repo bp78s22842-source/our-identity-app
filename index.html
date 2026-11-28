@@ -351,14 +351,13 @@ function loginUser() {
     behavior: 'smooth'
   });
 }
-  document.getElementById('authMessage').textContent =
-    'تسجيل الدخول يحتاج ربط نظام حسابات آمن. سنجهزه قريباً.';
-}
 
 function openSignup() {
   document.getElementById('authSection').style.display = 'flex';
   showSignup();
-  document.getElementById('authSection').scrollIntoView({behavior:'smooth'});
+  document.getElementById('authSection').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
 </script>
   <section id="explore" dir="rtl" style="
