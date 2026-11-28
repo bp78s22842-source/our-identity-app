@@ -16,7 +16,9 @@
 body {
   background: #09070e;
   color: #fff;
-  font-fa
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
 
 header {
   padding: 22px 8%;
@@ -179,7 +181,7 @@ footer {
       <h3>اكتشف نفسك</h3>
       <p>أسئلة واختبارات ممتعة لاكتشاف جوانب جديدة من شخصيتك.</p>
     </div>
-<div class="card" onclick="document.getElementById('feelings').style.display='block';">
+<div class="card" onclick="openFeelings()">
   <div class="symbol">♡</div>
   <h3>افهم مشاعرك</h3>
   <p>مساحة آمنة للتعبير عن مشاعرك وفهم ما يدور بداخلك.</p>
@@ -266,7 +268,14 @@ q: "أي مكان يجذبك أكثر؟",
 a: ["مكان مليء بالفن", "مكتبة هادئة", "مكان جديد للاستكشاف"]
 }
 ];
+function openFeelings() {
+  document.getElementById('explore').style.display = 'none';
+  document.getElementById('personalityPage').style.display = 'none';
 
+  const page = document.getElementById('feelings');
+  page.style.display = 'block';
+  page.scrollIntoView({behavior:'smooth'});
+}
 function openPersonality() {
 document.getElementById('explore').style.display = 'none';
 document.getElementById('personalityPage').style.display = 'block';
