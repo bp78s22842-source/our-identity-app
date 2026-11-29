@@ -174,11 +174,19 @@ footer {
   transform: translateY(-2px);
 }
 </style>
+ function goBack() {
+  if (document.referrer && document.referrer.includes(location.hostname)) {
+    history.back();
+  } else {
+    window.location.href = "/";
+  }
+} 
 </head>
 
 <body>
-<button class="back-btn" onclick="history.back()">
+<button class="back-btn" onclick="goBack()">
   ← رجوع
+</button>
 </button>
 <header>
   <div class="logo">INSIDE.</div>
